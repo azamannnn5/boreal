@@ -99,8 +99,8 @@ function ageGate(){
 function shell(){
   var pg=document.body.dataset.page;
   var nav=[['shop.html','Shop','shop'],['about.html','Story','about'],['blog.html','Journal','blog'],['stores.html','Find us','stores'],['contact.html','Contact','contact']];
-  var header='<div class="announce">Free shipping over $75 &nbsp;/&nbsp; Legal age only</div><header class="site" id="hdr"><div class="wrap nav"><a href="index.html" aria-label="Boreal home">'+Art.logo('#f6f1e1','#d4ff3a','logo')+'</a><button class="burger" aria-label="Menu" id="burger">&#9776;</button><ul id="menu">'+
-   nav.map(function(n){return '<li><a href="'+n[0]+'" class="'+(pg===n[2]||(pg==='product'&&n[2]==='shop')?'on':'')+'">'+n[1]+'</a></li>'}).join('')+'<li><button class="cart-btn" id="open-cart">Cart<span>0</span></button></li></ul></div></header>';
+  var links=nav.map(function(n){return '<li><a href="'+n[0]+'" class="'+(pg===n[2]||(pg==='product'&&n[2]==='shop')?'on':'')+'">'+n[1]+'</a></li>'}).join('');
+  var header='<div class="announce">Free shipping over $75 &nbsp;/&nbsp; Legal age only</div><header class="site" id="hdr"><div class="wrap nav"><a href="index.html" aria-label="Boreal home">'+Art.logo('#f6f1e1','#d4ff3a','logo')+'</a><ul id="menu" class="dnav">'+links+'</ul><div class="nav-r"><button class="cart-btn" id="open-cart">Cart<span>0</span></button><button class="burger" aria-label="Menu" aria-expanded="false" id="burger">&#9776;</button></div></div></header><nav class="mmenu" id="mmenu" aria-label="Menu"><ul>'+links+'</ul></nav>';
   var drawer='<div class="drawer-bg" id="dbg"></div><aside class="drawer" id="drawer" aria-label="Cart"><header><b>Your cart</b><button id="close-cart" aria-label="Close">&times;</button></header><div class="body"></div><div class="foot"></div></aside>';
   var foot='<footer class="site"><div class="wrap"><div class="fgrid"><div>'+Art.logo('#f6f1e1','#d4ff3a','logo')+'<p style="opacity:.8;max-width:320px">Cannabis grown, cured and packed with northern patience.</p><div class="warn">KEEP OUT OF REACH OF CHILDREN</div></div>'+
    '<div><h4>Shop</h4><ul>'+C.map(function(c){return '<li><a href="shop.html?cat='+c.id+'">'+esc(c.name)+'</a></li>'}).join('')+'</ul></div>'+
@@ -111,12 +111,14 @@ function shell(){
   var tmp=document.createElement('div');tmp.innerHTML=header;
   while(tmp.firstChild)document.body.insertBefore(tmp.firstChild,app);
   app.insertAdjacentHTML('afterend',foot+drawer);
-  $('#burger').onclick=function(){$('#menu').classList.toggle('on');$('#burger').innerHTML=$('#menu').classList.contains('on')?'&times;':'&#9776;'};
-  function open(){$('#drawer').classList.add('on');$('#dbg').classList.add('on')}
+  function menu(on){$('#mmenu').classList.toggle('on',on);document.body.classList.toggle('menu-open',on);$('#burger').innerHTML=on?'&times;':'&#9776;';$('#burger').setAttribute('aria-expanded',on?'true':'false')}
+  $('#burger').onclick=function(){menu(!$('#mmenu').classList.contains('on'))};
+  function open(){menu(false);$('#drawer').classList.add('on');$('#dbg').classList.add('on')}
   function close(){$('#drawer').classList.remove('on');$('#dbg').classList.remove('on')}
   $('#open-cart').onclick=open;$('#close-cart').onclick=close;$('#dbg').onclick=close;
   bindCartClicks($('#drawer'));
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();menu(false)}});
+  window.addEventListener('resize',function(){if(window.innerWidth>1000)menu(false)});
 }
 
 /* ---------- COMPONENTS ---------- */
@@ -140,7 +142,7 @@ function wrText(t,hl){
 function jrows(list){
   return list.map(function(po){return '<a class="jrow rv" href="post.html?id='+po.id+'"><div class="th">'+Art.postArt(po.art)+'</div><div><div class="eyebrow">'+po.tag+'</div><h3>'+esc(po.title)+'</h3></div><small>'+po.date+'</small></a>'}).join('');
 }
-function shape(style){return '<div class="shape" data-px="'+(style.px||.2)+'" style="'+style.css+'"><svg viewBox="0 0 80 80" width="'+(style.w||120)+'">'+Art.mark(style.c||'#2bff95','#d4ff3a',1)+'</svg></div>'}
+function shape(){return ''}
 
 /* ---------- PAGES ---------- */
 var pages={};
@@ -152,23 +154,15 @@ pages.home=function(){
   var rib=function(arr){return arr.map(function(t,i){return '<span'+(i%2?' class="o"':'')+'>'+t+' &nbsp;&#10022;&nbsp; </span>'}).join('')};
   var rib1='<div>'+(rib(['Slow cured','Small batch','Northern grown','Hand finished','Packed fresh'])+'').repeat(4)+'</div>';
   var rib2='<div>'+(rib(['Pre-rolls','Vapes','Flower','Infused','Take it outside'])+'').repeat(4)+'</div>';
-  return '<section class="story" id="story"><div class="sticky" id="sticky">'+
-   '<div class="sky s4" id="s4"></div>'+
-   
-   '<div class="hill" id="h1">'+Art.treeSvg('#118a58',44,3,140,330)+'</div><div class="mist"></div><div class="hill" id="h2">'+Art.treeSvg('#0a3d2c',40,8,120,260)+'</div><div class="mist m2"></div><div class="hill" id="h3">'+Art.treeSvg('#031510',34,21,90,190)+'</div>'+
-   
-   '<div class="floaters"><div class="fl" data-k=".35" style="left:58%;top:14%">'+ph(s1)+'</div><div class="fl" data-k=".6" style="left:76%;top:38%">'+ph(s2)+'</div><div class="fl" data-k=".9" style="left:50%;top:56%">'+ph(s3)+'</div></div>'+
-   '<div class="hero-ui"><div class="wrap"><div class="words">'+
-   '<div class="w" data-w="1"><div class="eyebrow">Boreal Cannabis Co.</div><h1><span>Grown</span><span class="out">wild.</span></h1><p>Pre-rolls, vapes and flower for every kind of trail, slow cured and packed fresh.</p><div class="cta"><a class="btn neon" href="shop.html">Shop the range</a><a class="btn ghost" href="stores.html">Find a store</a></div></div>'+
-   
-   
-   '</div></div></div><div class="hint">Scroll<i></i></div></div></section>'+
-   '<div class="ribbon" style="margin-top:-3rem">'+rib1+'</div>'+
+  return '<section class="hero" id="story"><div class="hero-bg"><div class="hill" id="h2">'+Art.treeSvg('#0a3d2c',40,8,120,260)+'</div><div class="hill" id="h3">'+Art.treeSvg('#031510',34,21,90,190)+'</div></div>'+
+   '<div class="hero-grid"><div class="hero-copy"><div class="eyebrow">Boreal Cannabis Co.</div><h1><span>Grown</span><span class="out">wild.</span></h1><p>Pre-rolls, vapes and flower for every kind of trail, slow cured and packed fresh.</p><div class="cta"><a class="btn neon" href="shop.html">Shop the range</a><a class="btn ghost" href="stores.html">Find a store</a></div></div>'+
+   '<div class="hero-art"><div class="fl" data-k=".6">'+ph(s1)+'</div><div class="fl" data-k="1">'+ph(s2)+'</div><div class="fl" data-k=".8">'+ph(s3)+'</div></div></div></section>'+
+   '<div class="ribbon">'+rib1+'</div>'+
    '<section class="sec cream" style="padding-top:10rem">'+shape({css:'right:4%;top:6rem;',px:-.15,c:'#15a862',w:150})+'<div class="wrap"><div class="rv" style="margin-bottom:3rem"><div class="eyebrow">Four ways in</div><h2 class="big">Choose<br>your trail</h2></div>'+
    C.map(function(c){var sp=sample[c.id];return '<a class="trail rv" href="shop.html?cat='+c.id+'"><div><h3>'+esc(c.name)+'</h3><small>'+esc(c.blurb)+'</small></div><div class="arrow">&rarr;</div></a>'}).join('')+'</div></section>'+
    '<section class="sec dark cut" style="margin-top:0">'+shape({css:'left:3%;top:9rem;',px:.25,w:110})+'<div class="wrap"><div class="row-head rv" style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1.4rem;margin-bottom:3.5rem"><div><div class="eyebrow">Fresh from the lodge</div><h2 class="big">Trail<br>favourites</h2></div><a class="btn neon" href="shop.html">See everything</a></div><div class="grid">'+feat.map(card).join('')+'</div></div></section>'+
    '<section class="sec lime" style="padding:9rem 0"><div class="wrap"><div class="eyebrow" style="color:var(--ink)">Our story</div><p class="wr" id="wr" style="margin:1.4rem 0 2.4rem;max-width:1100px">'+wrText('We grow slow. We cure slower. Everything we make is meant for the long way home.',['slow.','slower.','long','way','home.'])+'</p><a class="btn" href="about.html">Read our story</a></div></section>'+
-   '<div class="ribbon rev" style="margin-bottom:-1rem">'+rib2+'</div>'+
+   '<div class="ribbon rev">'+rib2+'</div>'+
    '<section class="sec cream" style="padding-top:9rem"><div class="wrap"><div class="rv" style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1.4rem;margin-bottom:3rem"><div><div class="eyebrow">The journal</div><h2 class="big">Notes from<br>the trail</h2></div><a class="btn" href="blog.html">All posts</a></div>'+jrows(B.posts)+'</div></section>'+
    '<section class="sec dark"><div class="wrap"><div class="stats">'+
    '<div class="stat rv"><b data-count="'+P.length+'">0</b><span>Products</span></div><div class="stat rv" style="--d:.1s"><b data-count="'+L.length+'">0</b><span>Product lines</span></div><div class="stat rv" style="--d:.2s"><b data-count="'+C.length+'">0</b><span>Categories</span></div><div class="stat rv" style="--d:.3s"><b data-count="'+B.provinces.length+'">0</b><span>Provinces served</span></div></div></div></section>'+
@@ -308,29 +302,11 @@ pages.terms=function(){return legal('terms')};
 var fx={};
 fx.story=function(){
   var story=$('#story');if(!story)return function(){};
-  var el={sticky:$('#sticky'),h1:$('#h1'),h2:$('#h2'),h3:$('#h3')};
-  var ws=$$('.w',story),fls=$$('.fl',story);
+  var fls=$$('.fl',story);
   return function(){
-    var vh=window.innerHeight,vw=window.innerWidth,r=story.getBoundingClientRect();
-    var p=clamp(-r.top/vh);
-    el.sticky.style.setProperty('--p',p.toFixed(4));
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    fls.forEach(function(f){var k=parseFloat(f.dataset.k);f.style.transform='translateY('+(-p*k*vh*1.3).toFixed(0)+'px) rotate('+(p*160*k).toFixed(1)+'deg)'});
+    var vh=window.innerHeight,r=story.getBoundingClientRect();
+    var p=clamp(-r.top/(vh*.8));
+    fls.forEach(function(f){var k=parseFloat(f.dataset.k)||1;f.style.transform='translateY('+(-p*k*44).toFixed(0)+'px)'});
   };
 };
 fx.parallax=function(){
@@ -354,19 +330,7 @@ function initReveal(){
   })},{threshold:.5});
   $$('[data-count]').forEach(function(e){co.observe(e)});
 }
-function initHover(){
-  document.addEventListener('mousemove',function(e){
-    var b=e.target.closest&&e.target.closest('.btn');
-    $$('.btn').forEach(function(x){if(x!==b&&x._m){x.style.transform='';x._m=0}});
-    if(b){var r=b.getBoundingClientRect();b._m=1;b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.22).toFixed(1)+'px,'+((e.clientY-r.top-r.height/2)*.35).toFixed(1)+'px)'}
-    
-    
-  });
-  
-  
-  
-  
-}
+function initHover(){}
 function initFlip(root){
   function set(c,on){c.classList.toggle('flipped',on);c.setAttribute('aria-pressed',on?'true':'false')}
   root.addEventListener('click',function(e){
@@ -401,7 +365,7 @@ function initScroll(){
     story();fx.parallax();fx.words();
     var y=window.scrollY;
     hdr.classList.toggle('scrolled',solid||y>40);
-    hdr.classList.toggle('hide',y>400&&y>last+4&&!$('#menu').classList.contains('on'));
+    hdr.classList.toggle('hide',y>400&&y>last+4&&!$('#mmenu').classList.contains('on'));
     if(y<last-4)hdr.classList.remove('hide');
     last=y;
   }
