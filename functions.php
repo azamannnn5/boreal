@@ -59,9 +59,11 @@ function boreal_serve_asset() {
     exit;
 }
 
-function boreal_store_email() {
-    $e = get_option('boreal_store_email');
-    return $e ? $e : get_option('admin_email');
+if (!function_exists('boreal_store_email')) {
+    function boreal_store_email() {
+        $e = get_option('boreal_store_email');
+        return $e ? $e : get_option('admin_email');
+    }
 }
 function boreal_data_version() { return (string) get_option('boreal_data_version', '1'); }
 
