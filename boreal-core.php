@@ -223,3 +223,13 @@ function boreal_rest_contact(WP_REST_Request $req) {
 /* Do not send WooCommerce's own new-order emails: the REST handler sends branded ones */
 add_filter('woocommerce_email_enabled_new_order', '__return_false');
 add_filter('woocommerce_email_enabled_customer_on_hold_order', '__return_false');
+
+/* ---------- Final domain: answer on borealcannabisstore.com as well as the temporary address ---------- */
+add_filter('pre_option_home', 'boreal_host_url');
+add_filter('pre_option_siteurl', 'boreal_host_url');
+function boreal_host_url($value) {
+    $h = strtolower(isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : '');
+    $h = preg_replace('/^www\./', '', $h);
+    if ($h === 'borealcannabisstore.com') return 'https://borealcannabisstore.com';
+    return false;
+}
