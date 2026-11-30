@@ -8,6 +8,13 @@ if (!defined('ABSPATH')) exit;
 
 define('BOREAL_CORE_DIR', __DIR__);
 
+if (!function_exists('boreal_store_email')) {
+    function boreal_store_email() {
+        $e = get_option('boreal_store_email');
+        return $e ? $e : get_option('admin_email');
+    }
+}
+
 /* ---------- Make sure the Boreal theme is the active theme (once) ---------- */
 add_action('init', function () {
     if (get_option('boreal_theme_switched')) return;
