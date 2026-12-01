@@ -98,13 +98,13 @@ function ageGate(){
 /* ---------- LAYOUT ---------- */
 function shell(){
   var pg=document.body.dataset.page;
-  var nav=[['shop.html','Shop','shop'],['about.html','Story','about'],['blog.html','Journal','blog'],['stores.html','Find us','stores'],['contact.html','Contact','contact']];
+  var nav=[['shop.html','Shop','shop'],['about.html','Story','about'],['blog.html','Journal','blog'],['contact.html','Contact','contact']];
   var links=nav.map(function(n){return '<li><a href="'+n[0]+'" class="'+(pg===n[2]||(pg==='product'&&n[2]==='shop')?'on':'')+'">'+n[1]+'</a></li>'}).join('');
   var header='<div class="announce">Free shipping over $75 &nbsp;/&nbsp; Legal age only</div><header class="site" id="hdr"><div class="wrap nav"><a href="index.html" aria-label="Boreal home">'+Art.logo('#f6f1e1','#d4ff3a','logo')+'</a><ul id="menu" class="dnav">'+links+'</ul><div class="nav-r"><button class="cart-btn" id="open-cart">Cart<span>0</span></button><button class="burger" aria-label="Menu" aria-expanded="false" id="burger">&#9776;</button></div></div></header><nav class="mmenu" id="mmenu" aria-label="Menu"><ul>'+links+'</ul></nav>';
   var drawer='<div class="drawer-bg" id="dbg"></div><aside class="drawer" id="drawer" aria-label="Cart"><header><b>Your cart</b><button id="close-cart" aria-label="Close">&times;</button></header><div class="body"></div><div class="foot"></div></aside>';
   var foot='<footer class="site"><div class="wrap"><div class="fgrid"><div>'+Art.logo('#f6f1e1','#d4ff3a','logo')+'<p style="opacity:.8;max-width:320px">Cannabis grown, cured and packed with northern patience.</p><div class="warn">KEEP OUT OF REACH OF CHILDREN</div></div>'+
    '<div><h4>Shop</h4><ul>'+C.map(function(c){return '<li><a href="shop.html?cat='+c.id+'">'+esc(c.name)+'</a></li>'}).join('')+'</ul></div>'+
-   '<div><h4>Company</h4><ul><li><a href="about.html">Our Story</a></li><li><a href="blog.html">Journal</a></li><li><a href="stores.html">Where to Buy</a></li><li><a href="contact.html">Contact</a></li></ul></div>'+
+   '<div><h4>Company</h4><ul><li><a href="about.html">Our Story</a></li><li><a href="blog.html">Journal</a></li><li><a href="contact.html">Contact</a></li></ul></div>'+
    '<div><h4>Legal</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms &amp; Conditions</a></li><li><a href="cart.html">Cart</a></li></ul></div></div>'+
    '<div class="giant" aria-hidden="true">Boreal</div><div class="legal">&copy; 2026 Boreal Cannabis Co. For adults of legal age only. Please consume responsibly.</div></div></footer>';
   var app=$('#app');
@@ -166,7 +166,7 @@ pages.home=function(){
    '<section class="sec cream" style="padding-top:9rem"><div class="wrap"><div class="rv" style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1.4rem;margin-bottom:3rem"><div><div class="eyebrow">The journal</div><h2 class="big">Notes from<br>the trail</h2></div><a class="btn" href="blog.html">All posts</a></div>'+jrows(B.posts)+'</div></section>'+
    '<section class="sec dark"><div class="wrap"><div class="stats">'+
    '<div class="stat rv"><b data-count="'+P.length+'">0</b><span>Products</span></div><div class="stat rv" style="--d:.1s"><b data-count="'+L.length+'">0</b><span>Product lines</span></div><div class="stat rv" style="--d:.2s"><b data-count="'+C.length+'">0</b><span>Categories</span></div><div class="stat rv" style="--d:.3s"><b data-count="'+B.provinces.length+'">0</b><span>Provinces served</span></div></div></div></section>'+
-   '<section class="sec green"><div class="wrap two"><div class="rv left"><h2 class="mid">Find a store<br>near you</h2><p class="lead" style="margin:1rem 0 1.6rem">Browse licensed retailers by province.</p><a class="btn" href="stores.html">Where to buy</a></div><div class="rv right"><h2 class="mid">Join the<br>Boreal letter</h2><p class="lead" style="margin:1rem 0 1.4rem">New drops and field notes. No spam.</p><form id="news" class="news"><input type="email" required placeholder="you@example.com" aria-label="Email"><button type="submit">Join</button></form></div></div></section>';
+   '<section class="sec green"><div class="wrap"><div class="rv left"><h2 class="mid">Join the<br>Boreal letter</h2><p class="lead" style="margin:1rem 0 1.4rem">New drops and field notes. No spam.</p><form id="news" class="news"><input type="email" required placeholder="you@example.com" aria-label="Email"><button type="submit">Join</button></form></div></div></section>';
 };
 pages.shop=function(){
   var cat=param('cat'),line=param('line'),sort=param('sort')||'default';

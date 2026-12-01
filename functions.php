@@ -5,7 +5,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('BOREAL_VER', '1.0.2');
+define('BOREAL_VER', '1.0.3');
 define('BOREAL_DIR', get_template_directory());
 
 /* Pages that exist as real WordPress Pages (so an SEO plugin can attach to them) */
@@ -141,6 +141,7 @@ function boreal_current_page() {
 add_action('template_redirect', function () {
     $uri = isset($_SERVER['REQUEST_URI']) ? parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) : '';
     $isHtml = preg_match('/\.html$/', (string) $uri);
+    if (preg_match('#^/stores(\.html)?/?$#', (string) $uri)) { wp_redirect(home_url('/'), 301); exit; }
     if (get_query_var('boreal_page') === 'home' && $isHtml) { wp_redirect(home_url('/'), 301); exit; }
     if (function_exists('is_product') && is_singular('product')) {
         global $post;
