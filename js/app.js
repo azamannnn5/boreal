@@ -106,7 +106,7 @@ function shell(){
    '<div><h4>Shop</h4><ul>'+C.map(function(c){return '<li><a href="shop.html?cat='+c.id+'">'+esc(c.name)+'</a></li>'}).join('')+'</ul></div>'+
    '<div><h4>Company</h4><ul><li><a href="about.html">Our Story</a></li><li><a href="blog.html">Journal</a></li><li><a href="stores.html">Where to Buy</a></li><li><a href="contact.html">Contact</a></li></ul></div>'+
    '<div><h4>Legal</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms &amp; Conditions</a></li><li><a href="cart.html">Cart</a></li></ul></div></div>'+
-   '<div class="giant" aria-hidden="true">Boreal</div><div class="legal">&copy; 2026 Boreal Cannabis Co. Sample website with placeholder products and listings. For adults of legal age only.</div></div></footer>';
+   '<div class="giant" aria-hidden="true">Boreal</div><div class="legal">&copy; 2026 Boreal Cannabis Co. For adults of legal age only. Please consume responsibly.</div></div></footer>';
   var app=$('#app');
   var tmp=document.createElement('div');tmp.innerHTML=header;
   while(tmp.firstChild)document.body.insertBefore(tmp.firstChild,app);
@@ -199,7 +199,7 @@ pages.product=function(){
    '<div class="buyrow"><div class="qty"><button id="qm" aria-label="Less">-</button><input id="qv" value="1" readonly><button id="qp" aria-label="More">+</button></div><button class="btn" id="buy">Add to cart</button></div>'+
    '<ul class="specs"><li><span>Type</span><b>'+esc(p.type)+'</b></li><li><span>THC</span><b>'+esc(p.thc)+'</b></li><li><span>Format</span><b>'+esc(c.name)+'</b></li><li><span>Size</span><b>'+esc(p.pack)+'</b></li></ul>'+
    '<div><b style="font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:1.2rem">Dominant terpenes</b><div class="terps">'+p.terps.map(function(t){return '<span class="terp">'+esc(t)+'</span>'}).join('')+'</div></div>'+
-   '<div class="notice">Sample product page with placeholder values. Potency ranges are examples only. Keep out of reach of children.</div></div></div>'+
+   '<div class="notice">Potency and terpene values are approximate and may vary from batch to batch. Keep out of reach of children and pets.</div></div></div>'+
    '<div class="rv" style="margin:3rem 0 2.4rem"><div class="eyebrow">You might also like</div><h2 class="mid">More from the trail</h2></div><div class="grid" style="margin-bottom:7rem">'+rel.map(card).join('')+'</div></div>';
 };
 pages.productAfter=function(){
@@ -208,9 +208,9 @@ pages.productAfter=function(){
   $('#buy').onclick=function(){addToCart(p.id,q)};
 };
 pages.about=function(){
-  var tm=[['Head Grower','Keeps the rooms quiet and the plants happy.'],['Curing Lead','Checks every jar and never rushes.'],['Quality Lead','Tests every batch before it ships.']];
+  var tm=[['Head of Cultivation','Oversees every grow room, from seed selection through harvest, with a focus on plant health and consistency.'],['Curing Lead','Manages the drying and curing process, inspecting each batch to protect its aroma, flavour and quality.'],['Quality Assurance Lead','Reviews every batch against our quality standards before it is packaged and released for sale.']];
   return head('Our story','Small batches, slow curing and a lot of fresh air.','<a href="index.html">Home</a> / Our story')+
-   '<section class="sec"><div class="wrap two"><div class="rv left"><div class="eyebrow">Where it began</div><h2 class="big" style="margin:.5rem 0 1.2rem">A few rows,<br>a long season</h2><p style="margin-bottom:1rem">Boreal started as a handful of people who loved the north and wanted cannabis that felt like it. Clean, quiet, and a little wild.</p><p style="margin-bottom:1rem">We grow in small rooms where every plant gets attention. We cure slowly. We pack by hand. It takes longer, and we think you can tell.</p><p>Everything on this site is sample content for a demonstration brand, so swap in your real story when you are ready.</p></div><div class="rv right" style="border-radius:44% 56% 50% 50% / 52% 48% 52% 48%;overflow:hidden;aspect-ratio:1/1;background:#0a3d2c;animation:morph 12s ease-in-out infinite alternate">'+Art.postArt(0).replace('<svg viewBox','<svg style="width:100%;height:100%" viewBox')+'</div></div></section>'+
+   '<section class="sec"><div class="wrap two"><div class="rv left"><div class="eyebrow">Where it began</div><h2 class="big" style="margin:.5rem 0 1.2rem">A few rows,<br>a long season</h2><p style="margin-bottom:1rem">Boreal Cannabis Co. was founded by a small team with a shared respect for the north and a clear standard for quality: cannabis that is carefully grown, properly cured and honestly labelled.</p><p style="margin-bottom:1rem">We cultivate in small, closely managed rooms where every plant receives individual attention. Our flower is dried and cured slowly to preserve its aroma, flavour and terpene profile, and each product is packed by hand in small batches.</p><p>Our commitment is simple: consistent products, transparent information and responsible practices at every stage, from cultivation to your door.</p></div><div class="rv right" style="border-radius:44% 56% 50% 50% / 52% 48% 52% 48%;overflow:hidden;aspect-ratio:1/1;background:#0a3d2c;animation:morph 12s ease-in-out infinite alternate">'+Art.postArt(0).replace('<svg viewBox','<svg style="width:100%;height:100%" viewBox')+'</div></div></section>'+
    '<section class="sec dark cut"><div class="wrap"><div class="rv" style="margin-bottom:3rem"><div class="eyebrow">How we work</div><h2 class="big">The Boreal way</h2></div><div class="cols3">'+
    [['leaf','Grow','Small rooms, careful hands and a watch on every plant from seed to harvest.'],['drop','Cure','Weeks of slow drying and curing so flavour and aroma have time to develop.'],['hand','Pack','Hand finished, sealed fresh and labelled clearly so you know what you are getting.']].map(function(v,i){return '<div class="rv" style="--d:'+(i*.12)+'s">'+Art.icon(v[0]).replace('<svg','<svg style="width:60px;margin-bottom:1rem"')+'<h3 class="mid" style="color:var(--lime)">'+v[1]+'</h3><p style="margin-top:.6rem">'+v[2]+'</p></div>'}).join('')+'</div></div></section>'+
    '<section class="sec"><div class="wrap"><div class="rv" style="margin-bottom:3rem"><div class="eyebrow">The crew</div><h2 class="big">Meet the team</h2></div><div class="team">'+
@@ -283,21 +283,34 @@ pages.checkoutAfter=function(){
   };
 };
 function legal(kind){
+  var em=(window.__S&&window.__S.email)||'';
   var tp={privacy:['Privacy Policy',[
-   ['Who we are','Boreal Cannabis Co. is a sample brand used for demonstration. Replace this text with your real company details.'],
-   ['What we collect','Information you give us, such as your name, email and delivery address when you place an order or contact us, plus basic site usage data.'],
-   ['How we use it','To fulfil orders, answer questions, keep the site working and, if you subscribe, send our newsletter. We never sell personal information.'],
-   ['Your choices','You can ask to see, correct or delete your information at any time by contacting us. You can unsubscribe from emails with one click.'],
-   ['Age verification','We ask visitors to confirm they are of legal age. This choice is saved in your browser for up to 30 days if you tick the box.'],
-   ['Contact',''+((window.__S&&window.__S.email)||'hello@example.com')+'']],'Privacy'],
+   ["Introduction","Boreal Cannabis Co. (\"Boreal\", \"we\", \"us\") respects your privacy. This policy explains what personal information we collect through this website, how we use and protect it, and the choices available to you. By using this site you acknowledge the practices described here."],
+   ["Information we collect","We collect the information you provide directly, such as your name, email address, delivery address, telephone number and the contents of your order or message when you place an order, contact us or subscribe to our newsletter. We also collect limited technical information, such as browser type and pages viewed, to keep the site secure and functioning properly."],
+   ["How we use your information","We use your information to process and fulfil orders, verify eligibility, communicate with you about your purchases, respond to enquiries, maintain the security and performance of the site and, where you have subscribed, send our newsletter. We do not sell your personal information."],
+   ["Disclosure to third parties","We share personal information only where necessary to operate our business, for example with delivery providers and technology service providers who process data on our behalf, or where disclosure is required by law or by a regulatory authority. These parties are permitted to use your information only for the services they provide to us."],
+   ["Cookies and browser storage","This site uses your browser's local storage to remember your cart and, if you choose, your age verification for up to 30 days. This information stays on your device and can be cleared at any time through your browser settings."],
+   ["Retention and security","We retain personal information only as long as needed for the purposes described in this policy or as required by law. We apply reasonable administrative, technical and physical safeguards to protect your information, although no method of transmission over the internet can be guaranteed to be completely secure."],
+   ["Your rights","You may request access to the personal information we hold about you, ask us to correct or delete it, or withdraw your consent to marketing communications at any time. Newsletter emails include a simple way to unsubscribe. To make a request, contact us using the details below and we will respond within a reasonable time."],
+   ["Age verification","Cannabis products are restricted to adults of legal age in their province or territory. We ask visitors to confirm their age before entering the site, and age may be verified again at the time of delivery."],
+   ["Changes to this policy","We may update this policy from time to time to reflect changes in our practices or legal requirements. The date at the bottom of this page indicates when it was last revised."],
+   ["Contact us","Questions about this policy or about your personal information can be sent to "+em+"."],
+   ["Last updated","December 1, 2026"]],'Privacy','How Boreal Cannabis Co. collects, uses and protects your personal information.'],
    terms:['Terms and Conditions',[
-   ['Using this site','You must be of legal age in your province or territory to use this site and to buy cannabis products.'],
-   ['Products and pricing','Product details and prices on this sample site are placeholders and may change. Always read the label before use.'],
-   ['Orders','Orders are subject to availability, age verification on delivery and the laws that apply where you live.'],
-   ['Responsible use','Keep cannabis out of reach of children and pets. Do not drive or operate machinery after use.'],
-   ['Changes','We may update these terms. The date at the bottom shows when they last changed.'],
-   ['Last updated','November 12, 2026']],'Terms']}[kind];
-  return head(tp[2],'Sample text for a demonstration site. Have a lawyer review the final version.','<a href="index.html">Home</a> / '+tp[0])+
+   ["Acceptance of terms","By accessing this website or placing an order, you agree to these Terms and Conditions and to our Privacy Policy. If you do not agree, please do not use the site."],
+   ["Eligibility","You must be of legal age to purchase and possess cannabis in your province or territory to use this site and place an order. We may require proof of age at any time, including at delivery, and reserve the right to refuse or cancel any order where eligibility cannot be confirmed."],
+   ["Product information","We make reasonable efforts to describe our products accurately. Potency, terpene and other product values are approximate and may vary from batch to batch. Product images are illustrative. Always read the label and follow the instructions for use."],
+   ["Orders and pricing","Orders placed through this site are requests to purchase and are not final until we confirm them by email. Prices are shown in Canadian dollars and may change without notice. Following your request, we will contact you to confirm availability, arrange payment and schedule delivery. We reserve the right to limit quantities or decline any order."],
+   ["Delivery","Delivery is available only where permitted by applicable law. Orders must be received by an adult of legal age who may be asked to present valid identification. Delivery times are estimates and are not guaranteed."],
+   ["Quality concerns","If an item arrives damaged or not as described, please contact us promptly with your order number. We will review each concern and work with you toward a fair resolution, subject to applicable law."],
+   ["Responsible use","Cannabis is for adult use only. Keep all products securely stored and out of reach of children and pets. Do not drive or operate machinery after consuming cannabis. Consult a health care professional if you have questions about use."],
+   ["Intellectual property","All content on this site, including the Boreal name, logo, text, graphics and design, belongs to Boreal Cannabis Co. and may not be copied, reproduced or used without our written permission."],
+   ["Limitation of liability","To the fullest extent permitted by law, Boreal Cannabis Co. is not liable for indirect or consequential losses arising from the use of this site or our products. Nothing in these terms limits any rights you have under applicable consumer protection law."],
+   ["Governing law","These terms are governed by the laws of the province in which Boreal Cannabis Co. operates and the federal laws of Canada that apply there."],
+   ["Changes to these terms","We may revise these terms from time to time. The updated version takes effect when posted on this page, and continued use of the site means you accept the changes."],
+   ["Contact us","Questions about these terms can be sent to "+em+"."],
+   ["Last updated","December 1, 2026"]],'Terms','The terms that apply when you use the Boreal Cannabis Co. website and place an order.']}[kind];
+  return head(tp[2],tp[3],'<a href="index.html">Home</a> / '+tp[0])+
    '<div class="wrap"><div class="prose" style="padding-top:4rem">'+tp[1].map(function(s){return '<h2 class="rv">'+s[0]+'</h2><p class="rv">'+s[1]+'</p>'}).join('')+'</div></div>';
 }
 pages.privacy=function(){return legal('privacy')};

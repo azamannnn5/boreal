@@ -5,7 +5,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('BOREAL_VER', '1.0.1');
+define('BOREAL_VER', '1.0.2');
 define('BOREAL_DIR', get_template_directory());
 
 /* Pages that exist as real WordPress Pages (so an SEO plugin can attach to them) */
