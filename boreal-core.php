@@ -8,6 +8,13 @@ if (!defined('ABSPATH')) exit;
 
 define('BOREAL_CORE_DIR', __DIR__);
 
+if (!function_exists('boreal_cfg')) {
+    function boreal_cfg() {
+        $free = get_option('boreal_free_ship', '300'); $rate = get_option('boreal_ship_rate', '9.99'); $tax = get_option('boreal_tax_pct', '13');
+        return array('free' => is_numeric($free) ? (float) $free : 300.0, 'rate' => is_numeric($rate) ? (float) $rate : 9.99, 'tax' => is_numeric($tax) ? (float) $tax : 13.0);
+    }
+}
+
 if (!function_exists('boreal_store_email')) {
     function boreal_store_email() {
         $e = get_option('boreal_store_email');
@@ -145,12 +152,18 @@ add_action('admin_menu', function () {
     add_options_page('Boreal settings', 'Boreal settings', 'manage_options', 'boreal-settings', function () {
         if (isset($_POST['boreal_store_email']) && check_admin_referer('boreal_settings') && current_user_can('manage_options')) {
             update_option('boreal_store_email', sanitize_email(wp_unslash($_POST['boreal_store_email'])));
+            foreach (array('boreal_free_ship', 'boreal_ship_rate', 'boreal_tax_pct') as $k) {
+                if (isset($_POST[$k]) && is_numeric($_POST[$k]) && $_POST[$k] >= 0) update_option($k, (string) (float) $_POST[$k]);
+            }
             boreal_clear_products_cache_safe();
             echo '<div class="updated"><p>Saved.</p></div>';
         }
         echo '<div class="wrap"><h1>Boreal settings</h1><form method="post">';
         wp_nonce_field('boreal_settings');
-        echo '<table class="form-table"><tr><th><label for="boreal_store_email">Store email</label></th><td><input type="email" class="regular-text" id="boreal_store_email" name="boreal_store_email" value="' . esc_attr(get_option('boreal_store_email', get_option('admin_email'))) . '"><p class="description">Shown on the Contact page. Orders and messages are sent here.</p></td></tr></table>';
+        echo '<table class="form-table"><tr><th><label for="boreal_store_email">Store email</label></th><td><input type="email" class="regular-text" id="boreal_store_email" name="boreal_store_email" value="' . esc_attr(get_option('boreal_store_email', get_option('admin_email'))) . '"><p class="description">Shown on the Contact page. Orders and messages are sent here.</p></td></tr>'
+            . '<tr><th><label for="boreal_free_ship">Free shipping over ($)</label></th><td><input type="number" step="0.01" min="0" id="boreal_free_ship" name="boreal_free_ship" value="' . esc_attr(boreal_cfg()['free']) . '"><p class="description">Orders at or above this subtotal ship free. Also shown in the site banner and cart.</p></td></tr>'
+            . '<tr><th><label for="boreal_ship_rate">Shipping rate ($)</label></th><td><input type="number" step="0.01" min="0" id="boreal_ship_rate" name="boreal_ship_rate" value="' . esc_attr(boreal_cfg()['rate']) . '"><p class="description">Flat rate below the free shipping amount.</p></td></tr>'
+            . '<tr><th><label for="boreal_tax_pct">Estimated tax (%)</label></th><td><input type="number" step="0.01" min="0" id="boreal_tax_pct" name="boreal_tax_pct" value="' . esc_attr(boreal_cfg()['tax']) . '"><p class="description">Shown as an estimate in the cart and on orders.</p></td></tr></table>';
         submit_button();
         echo '</form></div>';
     });
@@ -200,10 +213,11 @@ function boreal_rest_order(WP_REST_Request $req) {
         $lines[] = esc_html($prod->get_name()) . ' x ' . $q . ' - $' . number_format((float) $prod->get_price() * $q, 2);
     }
     if (!$lines) { $order->delete(true); return new WP_REST_Response(array('ok' => false, 'message' => 'No valid items'), 422); }
-    $ship = $sub >= 75 ? 0 : 9.99;
+    $cfg = boreal_cfg();
+    $ship = $sub >= $cfg['free'] ? 0 : $cfg['rate'];
     if ($ship > 0) { $s = new WC_Order_Item_Fee(); $s->set_name('Shipping'); $s->set_total($ship); $order->add_item($s); }
-    $tax = round(($sub + $ship) * 0.13, 2);
-    $t = new WC_Order_Item_Fee(); $t->set_name('Estimated tax (13%)'); $t->set_total($tax); $order->add_item($t);
+    $tax = round(($sub + $ship) * $cfg['tax'] / 100, 2);
+    $t = new WC_Order_Item_Fee(); $t->set_name('Estimated tax (' . rtrim(rtrim(number_format($cfg['tax'], 2), '0'), '.') . '%)'); $t->set_total($tax); $order->add_item($t);
     $order->set_address(array('first_name' => $first, 'last_name' => $last, 'email' => $email, 'address_1' => $addr, 'city' => $city, 'state' => $prov, 'postcode' => $postal, 'country' => 'CA'), 'billing');
     $order->set_address(array('first_name' => $first, 'last_name' => $last, 'address_1' => $addr, 'city' => $city, 'state' => $prov, 'postcode' => $postal, 'country' => 'CA'), 'shipping');
     $order->set_payment_method('cheque');
