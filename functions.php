@@ -5,7 +5,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('BOREAL_VER', '1.0.3');
+define('BOREAL_VER', '1.0.4');
 define('BOREAL_DIR', get_template_directory());
 
 /* Pages that exist as real WordPress Pages (so an SEO plugin can attach to them) */
@@ -48,7 +48,7 @@ function boreal_serve_asset() {
     header('X-Content-Type-Options: nosniff');
     if ($m[1] === 'js' && $m[2] === 'data.js') {
         header('Cache-Control: public, max-age=60');
-        echo 'window.__P=' . wp_json_encode(boreal_products()) . ';window.__S=' . wp_json_encode(array('rest' => esc_url_raw(rest_url()), 'email' => boreal_store_email())) . ";\n";
+        echo 'window.__P=' . wp_json_encode(boreal_products()) . ';window.__S=' . wp_json_encode(array('rest' => esc_url_raw(rest_url()), 'email' => boreal_store_email(), 'ship' => (function_exists('boreal_cfg') ? boreal_cfg() : array('free' => 300, 'rate' => 9.99, 'tax' => 13)))) . ";\n";
         readfile($file);
         exit;
     }

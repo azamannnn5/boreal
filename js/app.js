@@ -35,7 +35,9 @@ try{cart=JSON.parse(sget('boreal_cart')||'[]')}catch(e){cart=[]}
 function saveCart(){sset('boreal_cart',JSON.stringify(cart));renderCartUI()}
 function cartCount(){return cart.reduce(function(a,i){return a+i.q},0)}
 function subtotal(){return cart.reduce(function(a,i){var p=byId(i.id);return a+(p?p.price*i.q:0)},0)}
-function shipping(sub){return sub===0?0:(sub>=75?0:9.99)}
+var CFG=(window.__S&&window.__S.ship)||{free:300,rate:9.99,tax:13};
+function fmtN(n){return String(Math.round(n*100)/100)}
+function shipping(sub){return sub===0?0:(sub>=CFG.free?0:CFG.rate)}
 function addToCart(id,q){
   q=q||1;var f=cart.filter(function(i){return i.id===id})[0];
   if(f){f.q=Math.min(20,f.q+q)}else{cart.push({id:id,q:q})}
@@ -54,8 +56,8 @@ function lineHtml(i){
   return '<div class="line"><div class="th" style="background:'+pl.bg+'">'+ph(p)+'</div><div><h4>'+esc(p.name)+'</h4><small>'+esc(lineOf(p.line).name)+' / '+esc(p.pack)+'</small><div class="mini-qty"><button data-dec="'+p.id+'" aria-label="Less">-</button><b>'+i.q+'</b><button data-inc="'+p.id+'" aria-label="More">+</button></div></div><div style="text-align:right"><b>'+money(p.price*i.q)+'</b><br><button class="rm" data-rm="'+p.id+'">Remove</button></div></div>';
 }
 function totalsHtml(){
-  var sub=subtotal(),sh=shipping(sub),tax=(sub+sh)*0.13;
-  return '<div class="sum"><span>Subtotal</span><span>'+money(sub)+'</span></div><div class="sum"><span>Shipping</span><span>'+(sh===0?(sub>0?'Free':'$0.00'):money(sh))+'</span></div><div class="sum"><span>Estimated tax (13%)</span><span>'+money(tax)+'</span></div><div class="sum total"><span>Total</span><span>'+money(sub+sh+tax)+'</span></div>';
+  var sub=subtotal(),sh=shipping(sub),tax=(sub+sh)*CFG.tax/100;
+  return '<div class="sum"><span>Subtotal</span><span>'+money(sub)+'</span></div><div class="sum"><span>Shipping</span><span>'+(sh===0?(sub>0?'Free':'$0.00'):money(sh))+'</span></div><div class="sum"><span>Estimated tax ('+fmtN(CFG.tax)+'%)</span><span>'+money(tax)+'</span></div><div class="sum total"><span>Total</span><span>'+money(sub+sh+tax)+'</span></div>';
 }
 function renderCartUI(){
   $$('.cart-btn span').forEach(function(s){s.textContent=cartCount()});
@@ -100,7 +102,7 @@ function shell(){
   var pg=document.body.dataset.page;
   var nav=[['shop.html','Shop','shop'],['about.html','Story','about'],['blog.html','Journal','blog'],['contact.html','Contact','contact']];
   var links=nav.map(function(n){return '<li><a href="'+n[0]+'" class="'+(pg===n[2]||(pg==='product'&&n[2]==='shop')?'on':'')+'">'+n[1]+'</a></li>'}).join('');
-  var header='<div class="announce">Free shipping over $75 &nbsp;/&nbsp; Legal age only</div><header class="site" id="hdr"><div class="wrap nav"><a href="index.html" aria-label="Boreal home">'+Art.logo('#f6f1e1','#d4ff3a','logo')+'</a><ul id="menu" class="dnav">'+links+'</ul><div class="nav-r"><button class="cart-btn" id="open-cart">Cart<span>0</span></button><button class="burger" aria-label="Menu" aria-expanded="false" id="burger">&#9776;</button></div></div></header><nav class="mmenu" id="mmenu" aria-label="Menu"><ul>'+links+'</ul></nav>';
+  var header='<div class="announce">Free shipping over $'+fmtN(CFG.free)+' &nbsp;/&nbsp; Legal age only</div><header class="site" id="hdr"><div class="wrap nav"><a href="index.html" aria-label="Boreal home">'+Art.logo('#f6f1e1','#d4ff3a','logo')+'</a><ul id="menu" class="dnav">'+links+'</ul><div class="nav-r"><button class="cart-btn" id="open-cart">Cart<span>0</span></button><button class="burger" aria-label="Menu" aria-expanded="false" id="burger">&#9776;</button></div></div></header><nav class="mmenu" id="mmenu" aria-label="Menu"><ul>'+links+'</ul></nav>';
   var drawer='<div class="drawer-bg" id="dbg"></div><aside class="drawer" id="drawer" aria-label="Cart"><header><b>Your cart</b><button id="close-cart" aria-label="Close">&times;</button></header><div class="body"></div><div class="foot"></div></aside>';
   var foot='<footer class="site"><div class="wrap"><div class="fgrid"><div>'+Art.logo('#f6f1e1','#d4ff3a','logo')+'<p style="opacity:.8;max-width:320px">Cannabis grown, cured and packed with northern patience.</p><div class="warn">KEEP OUT OF REACH OF CHILDREN</div></div>'+
    '<div><h4>Shop</h4><ul>'+C.map(function(c){return '<li><a href="shop.html?cat='+c.id+'">'+esc(c.name)+'</a></li>'}).join('')+'</ul></div>'+
@@ -241,7 +243,7 @@ pages.storesAfter=function(){
 };
 function renderCartPage(){
   var cp=$('#cart-page');
-  cp.innerHTML=cart.length?'<div>'+cart.map(lineHtml).join('')+'</div><div class="side"><h3 class="mid" style="margin-bottom:1rem">Summary</h3>'+totalsHtml()+'<a class="btn" style="width:100%;text-align:center;margin-top:1.2rem" href="checkout.html">Checkout</a><p style="font-size:.8rem;margin-top:.8rem;opacity:.75">Free shipping on orders over $75.</p></div>':'<div style="grid-column:1/-1;text-align:center;padding:4rem 0"><h2 class="big">Cart is empty</h2><p style="margin:.8rem 0 1.6rem">Let us fix that.</p><a class="btn" href="shop.html">Shop the range</a></div>';
+  cp.innerHTML=cart.length?'<div>'+cart.map(lineHtml).join('')+'</div><div class="side"><h3 class="mid" style="margin-bottom:1rem">Summary</h3>'+totalsHtml()+'<a class="btn" style="width:100%;text-align:center;margin-top:1.2rem" href="checkout.html">Checkout</a><p style="font-size:.8rem;margin-top:.8rem;opacity:.75">Free shipping on orders over $'+fmtN(CFG.free)+'.</p></div>':'<div style="grid-column:1/-1;text-align:center;padding:4rem 0"><h2 class="big">Cart is empty</h2><p style="margin:.8rem 0 1.6rem">Let us fix that.</p><a class="btn" href="shop.html">Shop the range</a></div>';
   loadPhotos(cp);
 }
 pages.cart=function(){return head('Your cart','Review your items before checkout.','<a href="index.html">Home</a> / Cart')+'<div class="wrap"><div class="cart-page" id="cart-page" style="padding-top:5rem"></div></div>'};
